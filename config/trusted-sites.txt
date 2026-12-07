@@ -1,0 +1,26 @@
+# Trusted sites for the download-files workflow.
+#
+# One site per line, written exactly as it appears in the address bar
+# (for example www.isbe.net). Matching is exact: www.isbe.net does not
+# also allow isbe.net or files.isbe.net. Lines starting with # are notes.
+#
+# To add a site, open a pull request that adds one line here, with a
+# note saying whose site it is. The list only takes effect once that
+# pull request is merged into main.
+
+# Illinois State Board of Education
+www.isbe.net
+# Illinois General Assembly (Illinois laws)
+www.ilga.gov
+# Massachusetts Department of Elementary and Secondary Education
+www.doe.mass.edu
+# North Carolina Department of Public Instruction
+www.dpi.nc.gov
+# California Collaborative for Educational Excellence (California state agency)
+ccee-ca.org
+# Montana Office of Public Instruction
+opi.mt.gov
+# U.S. Government Publishing Office (federal laws and regulations)
+www.govinfo.gov
+# Electronic Code of Federal Regulations
+www.ecfr.gov

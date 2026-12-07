@@ -21,6 +21,7 @@ Template for Delvemere projects built by scheduled Claude agents: house rules, t
 | `.claude/settings.json` | Sets the model to sonnet and blocks reading `.env` and secrets. |
 | `.claude/agents/` | Haiku helpers: `test-runner` and `code-searcher`. |
 | `.github/workflows/tests.yml` | Runs `npm test` on every pull request. |
+| `.github/workflows/download-files.yml` | Downloads public PDFs from sites in `config/trusted-sites.txt`. See `docs/downloads.md`. |
 | `.github/ISSUE_TEMPLATE/agent-task.md` | Issue form for agent tasks. It adds no labels. |
 
 Tests use Node's built-in test runner (`node --test`), so there is nothing to install.

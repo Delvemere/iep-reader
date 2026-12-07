@@ -1,0 +1,44 @@
+name: download-files
+
+# Downloads public PDFs from sites in config/trusted-sites.txt and keeps them
+# as a workflow artifact. Started by hand (or by an agent with gh workflow run).
+# See docs/downloads.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "https links to PDFs, separated by spaces or new lines (up to 20). Each site must be in config/trusted-sites.txt."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    # Only runs from main, so only a merged site list counts.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Download PDFs from trusted sites
+        env:
+          URLS: ${{ inputs.urls }}
+        run: node scripts/download/fetch-files.mjs --sites config/trusted-sites.txt --out downloads
+
+      - name: Keep the files as an artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: downloads
+          path: downloads/
+          if-no-files-found: warn
